@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+    "dnsense/internal/config"
 	"dnsense/internal/probe"
 	"dnsense/internal/recommend"
 	"dnsense/internal/systemdns"
@@ -163,13 +164,31 @@ func (a *App) RestoreSnapshot() error {
 
 // GetDefaultServers returns a list of default DNS servers
 func (a *App) GetDefaultServers() []probe.DNSServer {
-	return []probe.DNSServer{
-		{Address: "192.168.1.1", Name: "Router"},
-		{Address: "223.5.5.5", Name: "AliDNS"},
-		{Address: "119.29.29.29", Name: "DNSPod"},
-		{Address: "1.1.1.1", Name: "Cloudflare"},
-		{Address: "8.8.8.8", Name: "Google DNS"},
-	}
+    addrs := config.DefaultServers()
+    servers := make([]probe.DNSServer, 0, len(addrs))
+    for i, addr := range addrs {
+        name := serverNameForAddress(addr, i)
+        servers = append(servers, probe.DNSServer{Address: addr, Name: name})
+    }
+    return servers
+}
+
+func serverNameForAddress(addr string, index int) string {
+    switch addr {
+    case "223.5.5.5":
+        return "AliDNS"
+    case "119.29.29.29":
+        return "DNSPod"
+    case "1.1.1.1":
+        return "Cloudflare"
+    case "8.8.8.8":
+        return "Google DNS"
+    default:
+        if index == 0 {
+            return "Router"
+        }
+        return addr
+    }
 }
 
 // GetDefaultDomains returns a list of default test domains

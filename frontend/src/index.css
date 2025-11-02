@@ -1,6 +1,19 @@
 @import "tailwindcss";
 
 :root {
+  /* Ensure full-height layout and prevent body scroll bounce */
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+html, body {
+  overflow: hidden; /* prevent outer scroll so header never moves */
+  background-color: #4c1d95; /* fallback under translucent header to avoid white flash */
+}
+
+ :root {
   /* Glass morphism colors */
   --glass-bg-light: rgba(255, 255, 255, 0.7);
   --glass-bg-dark: rgba(30, 30, 30, 0.7);
