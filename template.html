@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume</title>
+    <!--
+      Minimal baseline dependencies (80% common use-cases):
+        - Font Awesome: icons
+        - htmx: progressive AJAX/HTML enhancement
+        - Tailwind (runtime helper for prototyping): utility-first CSS
+
+      Add special-purpose libraries (e.g., Chart.js, ECharts, Reveal, Mermaid, Socket.IO, D3, three.js) only when needed.
+
+      Use cdnjs Query API to find accurate URLs & SRI (recommended):
+        - Search libraries:
+            curl "https://api.cdnjs.com/libraries?search=chart.js&fields=name,latest,version,filename,sri&limit=5"
+        - Get library metadata (latest, filename, versions list):
+            curl "https://api.cdnjs.com/libraries/Chart.js?fields=name,version,filename,latest,versions"
+        - Get a specific version's files + SRI (immutable, preferred):
+            curl "https://api.cdnjs.com/libraries/Chart.js/4.5.0?fields=files,sri"
+        - Then construct tags using the chosen file and SRI, e.g.:
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.min.js"
+                    integrity="{SRI_FROM_API}"
+                    crossorigin="anonymous"
+                    referrerpolicy="no-referrer"></script>
+
+      General cdnjs tips:
+        - Pin exact versions; include integrity (SRI) with crossorigin/referrerpolicy.
+        - Keep this template lean; add/remove per-page needs.
+    -->
+    <!-- Tailwind CSS (runtime helper for prototyping; keep) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- htmx (progressive enhancement; keep) -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.6/htmx.min.js"
+      integrity="sha512-fzOjdYXF0WrjlPAGWmlpHv2PnJ1m7yP8QdWj1ORoM7Bc4xmKcDRBOXSOZ4Wedia0mjtGzXQX1f1Ah1HDHAWywg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <!-- Font Awesome (icons). Keep one include only if used. -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />    <!-- End of minimal baseline. Add more CDN entries via cdnjs API results as needed. -->
+  </head>
+
+  <body
+    class="font-sans w-full h-screen bg-gray-50 flex flex-col overflow-hidden"
+  >
+    <div id="main-app-container" class="flex flex-col h-full">
+      <!-- CONTAINER -->
+    </div>
+    <script>
+      // SCRIPT
+    </script>
+  </body>
+</html>
