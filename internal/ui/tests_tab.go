@@ -14,16 +14,16 @@ import (
 
 // TestsTab manages the DNS testing interface.
 type TestsTab struct {
-	servers       []probe.DNSServer
-	serverList    *widget.List
-	resultsTable  *widget.Table
-	results       []probe.ServerStats
-	progressBar   *widget.ProgressBar
-	startButton   *widget.Button
-	isRunning     bool
-	roundsEntry   *widget.Entry
-	timeoutEntry  *widget.Entry
-	concurrency   *widget.Entry
+	servers      []probe.DNSServer
+	serverList   *widget.List
+	resultsTable *widget.Table
+	results      []probe.ServerStats
+	progressBar  *widget.ProgressBar
+	startButton  *widget.Button
+	isRunning    bool
+	roundsEntry  *widget.Entry
+	timeoutEntry *widget.Entry
+	concurrency  *widget.Entry
 }
 
 // NewTestsTab creates the tests tab.
@@ -63,7 +63,7 @@ func (t *TestsTab) buildServerPanel() fyne.CanvasObject {
 			addrLabel := widget.NewLabel("0.0.0.0")
 			avgLabel := widget.NewLabel("")
 			avgLabel.TextStyle = fyne.TextStyle{Italic: true}
-			
+
 			// Use a stable HBox structure to avoid brittle container object indexing
 			return container.NewHBox(
 				container.NewPadded(indicator),
@@ -77,17 +77,17 @@ func (t *TestsTab) buildServerPanel() fyne.CanvasObject {
 		func(id widget.ListItemID, obj fyne.CanvasObject) {
 			server := t.servers[id]
 			root := obj.(*fyne.Container)
-			
+
 			// Get indicator from left padded container (HBox index 0)
 			leftPadded := root.Objects[0].(*fyne.Container)
 			indicator := leftPadded.Objects[0].(*StatusIndicator)
-			
+
 			// Get info container (HBox index 1)
 			info := root.Objects[1].(*fyne.Container)
 			nameLabel := info.Objects[0].(*widget.Label)
 			addrLabel := info.Objects[1].(*widget.Label)
 			avgLabel := info.Objects[2].(*widget.Label)
-			
+
 			// Update status indicator
 			status := "offline"
 			avgText := ""
@@ -106,7 +106,7 @@ func (t *TestsTab) buildServerPanel() fyne.CanvasObject {
 					break
 				}
 			}
-			
+
 			indicator.SetStatus(status)
 			nameLabel.SetText(server.Name)
 			addrLabel.SetText(server.Address)
@@ -200,7 +200,7 @@ func (t *TestsTab) buildResultsTable() fyne.CanvasObject {
 		},
 		func(id widget.TableCellID, obj fyne.CanvasObject) {
 			label := obj.(*widget.Label)
-			
+
 			// Header row
 			if id.Row == 0 {
 				label.TextStyle = fyne.TextStyle{Bold: true}
@@ -243,12 +243,12 @@ func (t *TestsTab) buildResultsTable() fyne.CanvasObject {
 	)
 
 	// Set column widths for better layout
-	t.resultsTable.SetColumnWidth(0, 180)  // Server name + address
-	t.resultsTable.SetColumnWidth(1, 90)   // Success
-	t.resultsTable.SetColumnWidth(2, 90)   // Avg
-	t.resultsTable.SetColumnWidth(3, 90)   // P50
-	t.resultsTable.SetColumnWidth(4, 90)   // P95
-	t.resultsTable.SetColumnWidth(5, 90)   // Jitter
+	t.resultsTable.SetColumnWidth(0, 180) // Server name + address
+	t.resultsTable.SetColumnWidth(1, 90)  // Success
+	t.resultsTable.SetColumnWidth(2, 90)  // Avg
+	t.resultsTable.SetColumnWidth(3, 90)  // P50
+	t.resultsTable.SetColumnWidth(4, 90)  // P95
+	t.resultsTable.SetColumnWidth(5, 90)  // Jitter
 
 	return widget.NewCard("Test Results", "", t.resultsTable)
 }
@@ -303,7 +303,7 @@ func (t *TestsTab) runTest() {
 		t.resultsTable.Refresh()
 		t.serverList.Refresh()
 		t.progressBar.SetValue(1.0)
-		
+
 		time.Sleep(500 * time.Millisecond)
 		t.progressBar.Hide()
 		t.startButton.Enable()
@@ -315,7 +315,7 @@ func (t *TestsTab) showAddServerDialog() {
 	// Simple add dialog (to be enhanced)
 	addressEntry := widget.NewEntry()
 	addressEntry.SetPlaceHolder("1.1.1.1")
-	
+
 	nameEntry := widget.NewEntry()
 	nameEntry.SetPlaceHolder("Cloudflare")
 
@@ -331,7 +331,7 @@ func (t *TestsTab) showAddServerDialog() {
 func loadDefaultServers() []probe.DNSServer {
 	addresses := config.DefaultServers()
 	names := []string{"Router", "AliDNS", "DNSPod", "Cloudflare", "Google"}
-	
+
 	servers := make([]probe.DNSServer, len(addresses))
 	for i, addr := range addresses {
 		name := "DNS Server"
