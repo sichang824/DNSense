@@ -1,6 +1,14 @@
-# DNSense (dnsense)
+<div align="center">
 
+<img src="./cmd/dnsense/Icon.png" alt="DNSense Logo" width="160" />
+
+<h1>DNSense (dnsense)</h1>
+
+<p>
 DNS stability testing, insights, and system DNS management app built with Go (Wails) + React/Vite.
+</p>
+
+</div>
 
 ## Features
 
@@ -8,6 +16,14 @@ DNS stability testing, insights, and system DNS management app built with Go (Wa
 - **Smart Recommendations**: Weighted scoring to suggest optimal DNS configurations
 - **System Integration (macOS)**: Apply DNS to network services, snapshot/restore
 - **Modern UI**: Rendered via system WebView (Wails) with React + TailwindCSS
+
+## UI Preview
+
+![Tests](./docs/Snipaste_2025-11-02_21-21-30.png)
+
+![Analysis](./docs/Snipaste_2025-11-02_21-21-41.png)
+
+![System DNS](./docs/Snipaste_2025-11-02_21-21-50.png)
 
 ## Requirements
 
