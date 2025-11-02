@@ -4,25 +4,33 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/app"
 	"fyne.io/fyne/v2/container"
-	"fyne.io/fyne/v2/widget"
+	"fyne.io/fyne/v2/theme"
 )
 
 // Run starts the Fyne application and main window.
 func Run() error {
-	application := app.NewWithID("io.dnsense.app")
-	w := application.NewWindow("DnSense")
-	w.Resize(fyne.NewSize(960, 640))
+	application := app.NewWithID("io.dnsscout.app")
+	
+	// Apply glass theme
+	application.Settings().SetTheme(NewGlassTheme(theme.VariantLight))
+	
+	w := application.NewWindow("DNS Scout")
+	w.Resize(fyne.NewSize(1200, 800))
+	w.CenterOnScreen()
 
-	testsTab := container.NewBorder(nil, nil, nil, nil, widget.NewLabel("Tests - Coming soon"))
-	suggestionTab := container.NewBorder(nil, nil, nil, nil, widget.NewLabel("Suggestion - Coming soon"))
-	systemTab := container.NewBorder(nil, nil, nil, nil, widget.NewLabel("System - Coming soon"))
+	// Create tabs with dependencies
+	testsTab := NewTestsTab()
+	analysisTab := NewAnalysisTab(testsTab)
+	systemTab := NewSystemTab(analysisTab)
 
-	w.SetContent(container.NewAppTabs(
-		container.NewTabItem("Tests", testsTab),
-		container.NewTabItem("Suggestion", suggestionTab),
-		container.NewTabItem("System", systemTab),
-	))
+	// Build tab content
+	tabs := container.NewAppTabs(
+		container.NewTabItem("Tests", testsTab.Build()),
+		container.NewTabItem("Analysis", analysisTab.Build()),
+		container.NewTabItem("System DNS", systemTab.Build()),
+	)
 
+	w.SetContent(tabs)
 	w.ShowAndRun()
 	return nil
 }
