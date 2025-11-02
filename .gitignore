@@ -1,0 +1,19 @@
+# Binaries
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go build
+*.test
+*.out
+coverage.txt
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# App bundles
+*.app/
