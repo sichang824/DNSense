@@ -1,8 +1,8 @@
-# DNS Scout Architecture
+# DNSense Architecture
 
 ## 概述
 
-DNS Scout 是一个模块化的 DNS 测试和管理工具,采用 TDD 开发方法,使用 Go 语言和 Fyne UI 框架构建。
+DNSense 是一个模块化的 DNS 测试和管理工具,采用 TDD 开发方法,使用 Go 语言和 Fyne UI 框架构建。
 
 ## 技术栈
 
@@ -151,10 +151,12 @@ scutil --dns
 **页面结构**:
 
 1. **Tests Tab**:
+
    - 左侧: 服务器列表（30% 宽度）
    - 右侧: 测试控制 + 结果表格（70% 宽度）
 
 2. **Analysis Tab**:
+
    - 权重滑块（顶部）
    - 推荐卡片（主/备/次备）
    - 应用按钮
@@ -263,7 +265,7 @@ package systemdns
 预留配置文件支持:
 
 ```yaml
-# ~/.config/dnsscout/config.yaml
+# ~/.config/dnsense/config.yaml
 servers:
   - address: 1.1.1.1
     name: Cloudflare
@@ -301,16 +303,19 @@ policy:
 ## 未来规划
 
 1. **功能增强**:
+
    - 自定义域名列表
    - DoH/DoT 支持
    - DNS 劫持/污染检测
    - CDN 亲和性测试
 
 2. **平台支持**:
+
    - Windows DNS 管理
    - Linux systemd-resolved 集成
 
 3. **数据分析**:
+
    - 历史趋势图
    - 时段分析
    - 自动定时测试

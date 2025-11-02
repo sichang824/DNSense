@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "=== DNS Scout Integration Test ==="
+echo "=== DNSense Integration Test ==="
 
 echo "1. Running unit tests..."
 go test ./... -v
@@ -12,9 +12,9 @@ make build
 
 echo ""
 echo "3. Checking binary..."
-if [ -f "bin/dnsscout" ]; then
+if [ -f "bin/dnsense" ]; then
     echo "✓ Binary created successfully"
-    ls -lh bin/dnsscout
+    ls -lh bin/dnsense
 else
     echo "✗ Binary not found"
     exit 1

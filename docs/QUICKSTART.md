@@ -1,4 +1,4 @@
-# DNS Scout Quick Start Guide
+# DNSense Quick Start Guide
 
 ## 快速开始
 
@@ -75,15 +75,17 @@ go run ./cmd/dnsense
 ### Q: 测试失败或超时？
 
 A: 检查：
+
 - 网络连接是否正常
 - 防火墙是否阻止 DNS 查询（UDP/TCP 53 端口）
 - 增加 Timeout 值
 
 ### Q: 无法应用系统 DNS 设置？
 
-A: 
+A:
+
 - 确保在 macOS 系统上运行
-- 使用管理员权限：`sudo ./bin/dnsscout`
+- 使用管理员权限：`sudo ./bin/dnsense`
 - 检查网络服务名称是否正确
 
 ### Q: 如何添加自定义测试域名？
@@ -93,6 +95,7 @@ A: 当前版本使用固定域名集合（apple.com, cloudflare.com, bilibili.co
 ### Q: 推荐结果不理想？
 
 A: 尝试：
+
 - 增加测试轮次（Rounds）以获得更准确的统计
 - 调整评分权重以匹配你的需求
 - 在不同时间段多次测试
@@ -127,8 +130,8 @@ make clean
 
 ### 配置文件位置
 
-- 配置目录: `~/.config/dnsscout/`
-- 快照文件: `~/.config/dnsscout/snapshot.json`
+- 配置目录: `~/.config/dnsense/`
+- 快照文件: `~/.config/dnsense/snapshot.json`
 
 ## 下一步
 

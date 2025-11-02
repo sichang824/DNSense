@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	log.Println("Starting DNS Scout...")
+	log.Println("Starting DNSense...")
 	if err := ui.Run(); err != nil {
 		log.Fatal(err)
 	}

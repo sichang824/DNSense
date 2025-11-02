@@ -4,7 +4,7 @@ bin/
 *.dll
 *.so
 *.dylib
-dnsscout
+dnsense
 
 # Go build
 *.test
@@ -23,5 +23,5 @@ go.work.sum
 fyne-cross/
 
 # Config and data
-.config/dnsscout/
+.config/dnsense/
 *.json.bak

@@ -1,50 +1,77 @@
 SHELL := /bin/bash
 
-.PHONY: help dev run test build tidy package clean
-
-# Resolve fyne CLI path: prefer PATH, fallback to GOBIN and GOPATH/bin
-FYNE_BIN := $(shell \
-	if command -v fyne >/dev/null 2>&1; then command -v fyne; \
-	elif [ -x "$$(go env GOBIN)/fyne" ]; then echo "$$(go env GOBIN)/fyne"; \
-	elif [ -x "$$(go env GOPATH)/bin/fyne" ]; then echo "$$(go env GOPATH)/bin/fyne"; \
-	else echo ""; fi)
-
-# Optional icon: prefer ./Icon.png, fallback to ./cmd/dnsense/Icon.png (use absolute path)
-ICON_FILE := $(if $(wildcard ./Icon.png),./Icon.png,$(if $(wildcard ./cmd/dnsense/Icon.png),./cmd/dnsense/Icon.png,))
-ICON_FILE_ABS := $(if $(ICON_FILE),$(abspath $(ICON_FILE)),)
-ICON_FLAG := $(if $(ICON_FILE_ABS),-icon $(ICON_FILE_ABS),)
+.PHONY: help dev test build tidy clean install-deps install-wails frontend-install frontend-build wails-dev wails-build
 
 help:
 	@echo "Available targets:"
-	@echo "  dev      - run app (alias of run)"
-	@echo "  run      - go run cmd/dnsense/main.go"
-	@echo "  test     - go test ./..."
-	@echo "  build    - build binary to bin/dnsscout"
-	@echo "  tidy     - go mod tidy"
-	@echo "  package  - package macOS app bundle"
-	@echo "  clean    - remove build artifacts"
+	@echo "  dev              - run Wails app in development mode"
+	@echo "  test             - go test ./..."
+	@echo "  build            - build Wails app for production"
+	@echo "  tidy             - go mod tidy"
+	@echo "  clean            - remove build artifacts"
+	@echo "  install-deps     - install all dependencies"
+	@echo "  install-wails    - install Wails CLI"
+	@echo "  frontend-install - install frontend dependencies"
+	@echo "  frontend-build   - build frontend only"
 
-dev: run
+dev: wails-dev
 
-run:
-	go run ./cmd/dnsense
+wails-dev:
+	@WAILS_BIN="$$(command -v wails || true)"; \
+	if [ -z "$$WAILS_BIN" ]; then \
+		for p in "$$(go env GOBIN 2>/dev/null)/wails" "$$(go env GOPATH 2>/dev/null)/bin/wails" "$$HOME/go/bin/wails"; do \
+			if [ -x "$$p" ]; then WAILS_BIN="$$p"; break; fi; \
+		done; \
+	fi; \
+	if [ -z "$$WAILS_BIN" ]; then echo "Wails CLI not found. Run 'make install-wails' first."; exit 1; fi; \
+	"$$WAILS_BIN" dev
 
 test:
 	go test -v ./...
 
-build:
-	mkdir -p bin
-	go build -o bin/dnsscout ./cmd/dnsense
+build: wails-build
+
+wails-build:
+	@WAILS_BIN="$$(command -v wails || true)"; \
+	if [ -z "$$WAILS_BIN" ]; then \
+		for p in "$$(go env GOBIN 2>/dev/null)/wails" "$$(go env GOPATH 2>/dev/null)/bin/wails" "$$HOME/go/bin/wails"; do \
+			if [ -x "$$p" ]; then WAILS_BIN="$$p"; break; fi; \
+		done; \
+	fi; \
+	if [ -z "$$WAILS_BIN" ]; then echo "Wails CLI not found. Run 'make install-wails' first."; exit 1; fi; \
+	"$$WAILS_BIN" build
 
 tidy:
 	go mod tidy
 
-package: build
-	@echo "Packaging macOS app bundle..."
-	@[ -n "$(FYNE_BIN)" ] || { echo "fyne CLI not found. Install with:"; echo "  go install fyne.io/tools/cmd/fyne@latest"; echo "  # or: GOBIN=/opt/homebrew/bin go install fyne.io/tools/cmd/fyne@latest"; exit 1; }
-	$(FYNE_BIN) package -os darwin $(ICON_FLAG) -name "DNS Scout" -src ./cmd/dnsense
-
 clean:
-	rm -rf bin/
-	rm -rf *.app
-	rm -f dnsscout
+	rm -rf build/
+	rm -rf frontend/dist/
+	rm -rf frontend/node_modules/
+
+install-wails:
+	@echo "Installing Wails CLI..."
+	go install github.com/wailsapp/wails/v2/cmd/wails@latest
+	@echo "Verifying installation..."
+	@if command -v wails >/dev/null 2>&1; then \
+		wails version; \
+	else \
+		SUGGEST_DIR=""; \
+		GOBIN_DIR="$$(go env GOBIN)"; \
+		GOPATH_DIR="$$(go env GOPATH)"; \
+		if [ -n "$$GOBIN_DIR" ]; then SUGGEST_DIR="$$GOBIN_DIR"; \
+		elif [ -n "$$GOPATH_DIR" ]; then SUGGEST_DIR="$$GOPATH_DIR/bin"; \
+		else SUGGEST_DIR="$$HOME/go/bin"; fi; \
+		echo "Warning: wails not in PATH. Add $$SUGGEST_DIR to PATH"; \
+	fi
+
+frontend-install:
+	@echo "Installing frontend dependencies..."
+	cd frontend && npm install
+
+frontend-build:
+	@echo "Building frontend..."
+	cd frontend && npm run build
+
+install-deps: tidy install-wails frontend-install
+	@echo "All dependencies installed successfully!"

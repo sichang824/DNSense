@@ -40,7 +40,7 @@ make dev
 
 ```bash
 make build
-# Binary will be in bin/dnsscout
+# Binary will be in bin/dnsense
 ```
 
 ### Package macOS App
@@ -98,7 +98,7 @@ make test
 
 ## Configuration
 
-Configuration is stored in `$XDG_CONFIG_HOME/dnsscout/` (default: `~/.config/dnsscout/`)
+Configuration is stored in `$XDG_CONFIG_HOME/dnsense/` (default: `~/.config/dnsense/`)
 
 - `snapshot.json`: DNS configuration backups
 

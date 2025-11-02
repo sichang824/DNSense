@@ -60,7 +60,7 @@ func GetServiceDNS(service string) ([]string, error) {
 	}
 
 	output := strings.TrimSpace(string(out))
-	
+
 	// Handle "There aren't any DNS Servers set" case
 	if strings.Contains(output, "aren't any") || strings.Contains(output, "DHCP") {
 		return []string{}, nil
@@ -144,5 +144,5 @@ func DefaultSnapshotPath() string {
 		home, _ := os.UserHomeDir()
 		configDir = filepath.Join(home, ".config")
 	}
-	return filepath.Join(configDir, "dnsscout", "snapshot.json")
+	return filepath.Join(configDir, "dnsense", "snapshot.json")
 }

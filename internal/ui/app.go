@@ -9,12 +9,12 @@ import (
 
 // Run starts the Fyne application and main window.
 func Run() error {
-	application := app.NewWithID("io.dnsscout.app")
-	
+	application := app.NewWithID("io.dnsense.app")
+
 	// Apply glass theme
 	application.Settings().SetTheme(NewGlassTheme(theme.VariantLight))
-	
-	w := application.NewWindow("DNS Scout")
+
+	w := application.NewWindow("DNSense")
 	w.Resize(fyne.NewSize(1200, 800))
 	w.CenterOnScreen()
 
