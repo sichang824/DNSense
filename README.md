@@ -1,18 +1,20 @@
-# DnSense (dnsense)
+# DNSense (dnsense)
 
-DNS stability testing, insight, and system DNS management app built with Go and Fyne.
+DNS stability testing, insights, and system DNS management app built with Go (Wails) + React/Vite.
 
 ## Features
 
-- **DNS Performance Testing**: Concurrent testing of multiple DNS servers with detailed metrics (latency, jitter, success rate)
-- **Smart Recommendations**: AI-powered scoring algorithm to recommend optimal DNS configurations
-- **System Integration**: Direct macOS DNS configuration with backup/restore capabilities
-- **Modern UI**: Beautiful glass-morphism inspired interface built with Fyne
+- **DNS Performance Testing**: Concurrent tests across multiple DNS servers with metrics (latency, jitter, success rate)
+- **Smart Recommendations**: Weighted scoring to suggest optimal DNS configurations
+- **System Integration (macOS)**: Apply DNS to network services, snapshot/restore
+- **Modern UI**: Rendered via system WebView (Wails) with React + TailwindCSS
 
 ## Requirements
 
 - Go 1.22+
-- macOS (for system DNS management)
+- Node.js 18+
+- Wails v2 CLI (`go install github.com/wailsapp/wails/v2/cmd/wails@latest`)
+- macOS for system DNS management (Linux/Windows can run tests/UI without system changes)
 
 ## Installation
 
@@ -21,39 +23,29 @@ DNS stability testing, insight, and system DNS management app built with Go and 
 git clone <repo-url>
 cd dnsense
 
-# Install dependencies
-go mod download
-
-# Build
-make build
+# Install all deps (Go + frontend + Wails CLI)
+make install-deps
 ```
 
-## Usage
-
-### Run Development Version
+## Development
 
 ```bash
+# Start Wails in dev mode (auto-runs Vite dev server with HMR)
 make dev
 ```
 
-### Build Binary
+- Hot reload for the React UI is enabled.
+- Open DevTools from the app menu (platform-specific) if needed.
+
+## Build
 
 ```bash
 make build
-# Binary will be in bin/dnsense
+# Outputs production bundles under build/
+# - macOS: build/bin/DNSense and an .app bundle
 ```
 
-### Package macOS App
-
-```bash
-# Install fyne CLI first
-go install fyne.io/fyne/v2/cmd/fyne@latest
-
-# Package
-make package
-```
-
-### Run Tests
+## Tests
 
 ```bash
 make test
@@ -74,7 +66,7 @@ make test
 - View top 3 recommendations with detailed reasoning
 - One-click apply to system
 
-### System DNS Tab
+### System DNS Tab (macOS)
 
 - View current network services and DNS configuration
 - Apply recommended or custom DNS servers
@@ -105,19 +97,17 @@ Configuration is stored in `$XDG_CONFIG_HOME/dnsense/` (default: `~/.config/dnse
 ## Architecture
 
 ```
-cmd/dnsense/          # Main entry point
+main.go               # Wails entry (system WebView)
+frontend/             # React + Vite + TailwindCSS UI
 internal/
+  app/                # Wails-bound Go APIs consumed by frontend
   config/             # Configuration management
   probe/              # DNS query and testing logic
   recommend/          # Scoring and recommendation algorithm
-  systemdns/          # macOS system DNS integration
-  ui/                 # Fyne UI components
+  systemdns/          # macOS system DNS integration & snapshots
+  ui/                 # (legacy) Fyne UI components
 ```
 
 ## License
 
-MIT
-
-- internal/recommend: scoring and suggestions
-- internal/systemdns: system DNS adapters
-- internal/config: config management
+MIT License — see [LICENSE](./LICENSE)
