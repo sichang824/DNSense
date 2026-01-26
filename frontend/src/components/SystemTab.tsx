@@ -58,8 +58,8 @@ export default function SystemTab() {
             type: name.toLowerCase().includes("wi-fi")
               ? "wifi"
               : name.toLowerCase().includes("ethernet")
-              ? "ethernet"
-              : "usb",
+                ? "ethernet"
+                : "usb",
             active: true,
             currentDNS: addrs,
           })
@@ -67,7 +67,6 @@ export default function SystemTab() {
         setServices(list);
         if (list.length) setSelectedService(list[0].name);
       })
-      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -96,10 +95,9 @@ export default function SystemTab() {
               onClick={() => setSelectedService(service.name)}
               className={`
                 p-4 rounded-lg border transition-all cursor-pointer
-                ${
-                  selectedService === service.name
-                    ? "bg-[var(--primary)]/10 border-[var(--primary)]"
-                    : "bg-white/30 dark:bg-gray-800/30 border-white/20 hover:bg-white/40 dark:hover:bg-gray-800/40"
+                ${selectedService === service.name
+                  ? "bg-[var(--primary)]/10 border-[var(--primary)]"
+                  : "bg-white/30 dark:bg-gray-800/30 border-white/20 hover:bg-white/40 dark:hover:bg-gray-800/40"
                 }
               `}
             >
@@ -125,8 +123,8 @@ export default function SystemTab() {
                       {service.currentDNS.length > 0
                         ? service.currentDNS.join(", ")
                         : service.active
-                        ? "DHCP"
-                        : "Inactive"}
+                          ? "DHCP"
+                          : "Inactive"}
                     </div>
                   </div>
                 </div>
@@ -201,9 +199,7 @@ export default function SystemTab() {
                 dnsServers.tertiary,
               ].filter(Boolean);
               if (!selectedService || servers.length === 0) return;
-              try {
-                await SetSystemDNS(selectedService, servers);
-              } catch {}
+              await SetSystemDNS(selectedService, servers);
             }}
           >
             Apply
@@ -212,23 +208,21 @@ export default function SystemTab() {
             variant="secondary"
             icon={<RotateCcw className="w-4 h-4" />}
             onClick={async () => {
-              try {
-                await RestoreSnapshot();
-                const m = await GetSystemDNS();
-                const list: NetworkService[] = Object.entries(m).map(
-                  ([name, addrs]) => ({
-                    name,
-                    type: name.toLowerCase().includes("wi-fi")
-                      ? "wifi"
-                      : name.toLowerCase().includes("ethernet")
+              await RestoreSnapshot();
+              const m = await GetSystemDNS();
+              const list: NetworkService[] = Object.entries(m).map(
+                ([name, addrs]) => ({
+                  name,
+                  type: name.toLowerCase().includes("wi-fi")
+                    ? "wifi"
+                    : name.toLowerCase().includes("ethernet")
                       ? "ethernet"
                       : "usb",
-                    active: true,
-                    currentDNS: addrs,
-                  })
-                );
-                setServices(list);
-              } catch {}
+                  active: true,
+                  currentDNS: addrs,
+                })
+              );
+              setServices(list);
             }}
           >
             Restore Backup
@@ -237,9 +231,7 @@ export default function SystemTab() {
             variant="secondary"
             icon={<Save className="w-4 h-4" />}
             onClick={async () => {
-              try {
-                await CreateSnapshot();
-              } catch {}
+              await CreateSnapshot();
             }}
           >
             Snapshot
